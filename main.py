@@ -23,21 +23,25 @@ with open('Start.txt') as prologue_file:
     prologue = prologue_file.read()
 
 # room instantiation
-room1 = room.Room('wall', 'room 2', 'room 4', 'exit', None, None,False)
-room2 = room.Room('wall', 'room 3', 'room 5', 'room 1', 'golden egg', None, False)
-room3 = room.Room('wall', 'wall', 'wall', 'room 2', 'magic shield', None, False)
-room4 = room.Room('room 1', 'wall', 'wall', 'wall', 'treasure', None, False)
-room5 = room.Room('room 2', 'room 6', 'secret pathway', 'wall', None, 'Medusa', False)
-room6 = room.Room('wall', 'wall', 'secret pathway', 'room 5', None, 'Mr. Dracula', False)
-room7 = room.Room('wall', 'room 8', 'wall', 'wall', 'dagger', None, False)
-room8 = room.Room('room 5', 'wall', 'wall', 'room 7', 'scroll', None, False)
-room9 = room.Room('room 6', 'wall', 'wall', 'wall', None, None, True)
+room1 = room.Room('room 1', 'wall', 'room 2', 'room 4', 'exit', None, None,False)
+room2 = room.Room('room 2', 'wall', 'room 3', 'room 5', 'room 1', 'golden egg', None, False)
+room3 = room.Room('room 3', 'wall', 'wall', 'wall', 'room 2', 'magic shield', None, False)
+room4 = room.Room('room 4', 'room 1', 'wall', 'wall', 'wall', 'treasure', None, False)
+room5 = room.Room('room 5', 'room 2', 'room 6', 'secret pathway', 'wall', None, 'Medusa', False)
+room6 = room.Room('room 6', 'wall', 'wall', 'secret pathway', 'room 5', None, 'Mr. Dracula', False)
+room7 = room.Room('room 7', 'wall', 'room 8', 'wall', 'wall', 'dagger', None, False)
+room8 = room.Room('room 8', 'room 5', 'wall', 'wall', 'room 7', 'scroll', None, False)
+room9 = room.Room('room 9', 'room 6', 'wall', 'wall', 'wall', None, None, True)
 
 map = [
     [room1, room2, room3],
     [room4, room5, room6],
     [room7, room8, room9]
 ]
+
+row = 0
+position = 0
+max_position_per_row =  3
 
 print()
 print()
@@ -53,7 +57,7 @@ print()
 print()
 
 running = True
-current_room = room1
+current_room = map[row][position]
 
 current_room.print_room_description()
 
@@ -64,6 +68,13 @@ while running:
 
     if action in VALID_COMMANDS:
         print('Valid command!')
+        if action == 'MOVE EAST' and current_room.east != 'wall' and current_room.east != 'secret pathway':
+            if position < max_position_per_row:
+                position += 1
+                current_room = map[row][position]
+                print(f'you moved east and you are in {current_room.name}')
+                continue
+
     else:
         print('Invalid command. Try again!')
     print(action)
