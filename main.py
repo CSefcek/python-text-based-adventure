@@ -17,6 +17,8 @@ def ask_for_input():
     action = input('What do you want to do now? \n').upper().strip()
     return action
 
+
+
 with open('Start.txt') as prologue_file:
     prologue = prologue_file.read()
 
@@ -32,9 +34,9 @@ room8 = room.Room('room 5', 'wall', 'wall', 'room 7', 'scroll', None, False)
 room9 = room.Room('room 6', 'wall', 'wall', 'wall', None, None, True)
 
 map = [
-    room1, room2, room3,
-    room4, room5, room6,
-    room7, room8, room9,
+    [room1, room2, room3],
+    [room4, room5, room6],
+    [room7, room8, room9]
 ]
 
 print()
