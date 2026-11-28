@@ -68,12 +68,22 @@ while running:
 
     if action in VALID_COMMANDS:
         print('Valid command!')
-        if action == 'MOVE EAST' and current_room.east != 'wall' and current_room.east != 'secret pathway':
+        if action == 'MOVE EAST' and current_room.east != 'wall':
             if position < max_position_per_row:
                 position += 1
                 current_room = map[row][position]
                 print(f'you moved east and you are in {current_room.name}')
                 continue
+        elif action == 'MOVE WEST' and current_room.west != 'wall':
+            if position > 0:
+                position -= 1
+                current_room = map[row][position]
+                print(f"you moved east and you are in {current_room.name}")
+                continue
+            elif position == 0:
+                current_room = "exit"
+                print("EXIT")
+                sys.exit()
 
     else:
         print('Invalid command. Try again!')
