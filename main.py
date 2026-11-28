@@ -2,8 +2,19 @@ import sys
 import room
 import player
 
+ITEMS = ['golden egg', 'magic shield', 'treasure', 'dagger', 'scroll']
+
+VALID_COMMANDS = [
+    'MOVE NORTH', 'MOVE EAST', 'MOVE SOUTH', 'MOVE WEST',
+    'PICK GOLDEN EGG', 'PICK MAGIC SHIELD', 'PICK TREASURE', 'PICK DAGGER', 'PICK SCROLL',
+    'DROP GOLDEN EGG', 'DROP MAGIC SHIELD', 'DROP TREASURE', 'DROP DAGGER', 'DROP SCROLL',
+    'EXIT',
+    'ATTACK MEDUSA', 'ATTACK MR. DRACULA',
+    'LOOK'
+    ]
+
 def ask_for_input():
-    action = input('What do you want to do now? \n').upper()
+    action = input('What do you want to do now? \n').upper().strip()
     return action
 
 with open('Start.txt') as prologue_file:
@@ -19,6 +30,12 @@ room6 = room.Room('wall', 'wall', 'secret pathway', 'room 5', None, 'Mr. Dracula
 room7 = room.Room('wall', 'room 8', 'wall', 'wall', 'dagger', None, False)
 room8 = room.Room('room 5', 'wall', 'wall', 'room 7', 'scroll', None, False)
 room9 = room.Room('room 6', 'wall', 'wall', 'wall', None, None, True)
+
+map = [
+    room1, room2, room3,
+    room4, room5, room6,
+    room7, room8, room9,
+]
 
 print()
 print()
@@ -42,6 +59,11 @@ while running:
     action = ask_for_input()
     if action == "QUIT":
         sys.exit()
+
+    if action in VALID_COMMANDS:
+        print('Valid command!')
+    else:
+        print('Invalid command. Try again!')
     print(action)
 
 
