@@ -1,5 +1,10 @@
+import sys
 import room
 import player
+
+def ask_for_input():
+    action = input('What do you want to do now? \n').upper()
+    return action
 
 with open('Start.txt') as prologue_file:
     prologue = prologue_file.read()
@@ -28,9 +33,20 @@ print(prologue)
 print()
 print()
 
+running = True
 current_room = room1
 
 current_room.print_room_description()
+
+while running:
+    action = ask_for_input()
+    if action == "QUIT":
+        sys.exit()
+    print(action)
+
+
+
+
 """
 The user should input all moves as text commands. Valid commands are MOVE, PICK, DROP, EXIT, ATTACK, LOOK
 
