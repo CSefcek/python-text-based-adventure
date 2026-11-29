@@ -84,6 +84,9 @@ while running:
                 current_room = "exit"
                 print("EXIT")
                 sys.exit()
+        else:
+            print('You hit a wall! Try again!')
+            print(f'you are still in {current_room.name}')
 
     else:
         print('Invalid command. Try again!')
