@@ -42,6 +42,7 @@ map = [
 row = 0
 position = 0
 max_position_per_row =  3
+max_row = 3
 
 print()
 print()
@@ -89,6 +90,12 @@ while running:
                 row -= 1
                 current_room = map[row][position]
                 print(f'you moved north and you are in {current_room.name}')
+                continue
+        elif action == 'MOVE SOUTH' and current_room.south != 'wall':
+            if row < max_row:
+                row += 1
+                current_room = map[row][position]
+                print(f'you moved south and you are in {current_room.name}')
                 continue
         else:
             print('You hit a wall! Try again!')
