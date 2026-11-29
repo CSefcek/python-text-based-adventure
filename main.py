@@ -84,6 +84,12 @@ while running:
                 current_room = "exit"
                 print("EXIT")
                 sys.exit()
+        elif action == 'MOVE NORTH' and current_room.north != 'wall':
+            if row > 0:
+                row -= 1
+                current_room = map[row][position]
+                print(f'you moved north and you are in {current_room.name}')
+                continue
         else:
             print('You hit a wall! Try again!')
             print(f'you are still in {current_room.name}')
