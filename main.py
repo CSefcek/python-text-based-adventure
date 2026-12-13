@@ -15,23 +15,33 @@ VALID_COMMANDS = [
 
 def ask_for_input():
     action = input('What do you want to do now? \n').upper().strip()
-    return action
-
-
+    return action          
 
 with open('Start.txt') as prologue_file:
     prologue = prologue_file.read()
 
+def load_room_descriptions():
+    with open('Rooms.txt') as f:
+        line_counter = 0
+        room_descriptions = {}
+        for line in f:
+            line_counter += 1
+            room_name = f"room {line_counter}"
+            room_descriptions[room_name] = line.rstrip()
+        return room_descriptions
+
+room_descriptions = load_room_descriptions()
+
 # room instantiation
-room1 = room.Room('room 1', 'wall', 'room 2', 'room 4', 'exit', None, None,False)
-room2 = room.Room('room 2', 'wall', 'room 3', 'room 5', 'room 1', 'golden egg', None, False)
-room3 = room.Room('room 3', 'wall', 'wall', 'wall', 'room 2', 'magic shield', None, False)
-room4 = room.Room('room 4', 'room 1', 'wall', 'wall', 'wall', 'treasure', None, False)
-room5 = room.Room('room 5', 'room 2', 'room 6', 'secret pathway', 'wall', None, 'Medusa', False)
-room6 = room.Room('room 6', 'wall', 'wall', 'secret pathway', 'room 5', None, 'Mr. Dracula', False)
-room7 = room.Room('room 7', 'wall', 'room 8', 'wall', 'wall', 'dagger', None, False)
-room8 = room.Room('room 8', 'room 5', 'wall', 'wall', 'room 7', 'scroll', None, False)
-room9 = room.Room('room 9', 'room 6', 'wall', 'wall', 'wall', None, None, True)
+room1 = room.Room('room 1', 'wall', 'room 2', 'room 4', 'exit', None, None, False, room_descriptions['room 1'])
+room2 = room.Room('room 2', 'wall', 'room 3', 'room 5', 'room 1', 'golden egg', None, False, room_descriptions['room 2'])
+room3 = room.Room('room 3', 'wall', 'wall', 'wall', 'room 2', 'magic shield', None, False, room_descriptions['room 3'])
+room4 = room.Room('room 4', 'room 1', 'wall', 'wall', 'wall', 'treasure', None, False, room_descriptions['room 4'])
+room5 = room.Room('room 5', 'room 2', 'room 6', 'secret pathway', 'wall', None, 'Medusa', False, room_descriptions['room 5'])
+room6 = room.Room('room 6', 'wall', 'wall', 'secret pathway', 'room 5', None, 'Mr. Dracula', False, room_descriptions['room 6'])
+room7 = room.Room('room 7', 'wall', 'room 8', 'wall', 'wall', 'dagger', None, False, room_descriptions['room 7'])
+room8 = room.Room('room 8', 'room 5', 'wall', 'wall', 'room 7', 'scroll', None, False, room_descriptions['room 8'])
+room9 = room.Room('room 9', 'room 6', 'wall', 'wall', 'wall', None, None, True, room_descriptions['room 9'])
 
 map = [
     [room1, room2, room3],
@@ -58,7 +68,7 @@ print()
 print()
 
 running = True
-current_room = map[row][position]
+current_room = map[row][position]           
 
 current_room.print_room_description()
 
@@ -74,12 +84,14 @@ while running:
                 position += 1
                 current_room = map[row][position]
                 print(f'you moved east and you are in {current_room.name}')
+                current_room.print_room_description()
                 continue
         elif action == 'MOVE WEST' and current_room.west != 'wall':
             if position > 0:
                 position -= 1
                 current_room = map[row][position]
-                print(f"you moved east and you are in {current_room.name}")
+                print(f"you moved west and you are in {current_room.name}")
+                current_room.print_room_description()
                 continue
             elif position == 0:
                 current_room = "exit"
@@ -90,12 +102,14 @@ while running:
                 row -= 1
                 current_room = map[row][position]
                 print(f'you moved north and you are in {current_room.name}')
+                current_room.print_room_description()
                 continue
         elif action == 'MOVE SOUTH' and current_room.south != 'wall':
             if row < max_row:
                 row += 1
                 current_room = map[row][position]
                 print(f'you moved south and you are in {current_room.name}')
+                current_room.print_room_description()
                 continue
         else:
             print('You hit a wall! Try again!')
@@ -103,7 +117,7 @@ while running:
 
     else:
         print('Invalid command. Try again!')
-    print(action)
+        print(f'you are still in {current_room.name}')
 
 
 
