@@ -1,9 +1,9 @@
-This is Room 1.
-This is Room 2.
-This is Room 3.
-This is Room 4.
-This is Room 5.
-This is Room 6.
-This is Room 7.
-This is Room 8.
-This is Room 9.
+This is the Room 1 description.
+This is the Room 2 description.
+This is the Room 3 description.
+This is the Room 4 description.
+This is the Room 5 description.
+This is the Room 6 description.
+This is the Room 7 description.
+This is the Room 8 description.
+This is the Room 9 description.
